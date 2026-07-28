@@ -1,0 +1,20 @@
+spring:
+ datasource:
+  url: jdbc:h2:mem:employees;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+  username: sa
+  password:
+ jpa:
+  hibernate:
+   ddl-auto: create-drop
+ flyway:
+  enabled: false
+app:
+ seed:
+  enabled: false
+ security:
+  admin:
+   username: admin
+   password: test-password
+  viewer:
+   username: viewer
+   password: test-password
