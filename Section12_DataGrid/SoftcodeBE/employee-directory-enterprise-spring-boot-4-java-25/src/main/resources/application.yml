@@ -1,29 +1,41 @@
 spring:
   application:
     name: employee-directory-enterprise
+
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/employees}
+    url: ${DB_URL:jdbc:postgresql://localhost:5427/employees}
     username: ${DB_USERNAME:employees}
     password: ${DB_PASSWORD:employees}
     hikari:
       maximum-pool-size: ${DB_POOL_SIZE:20}
       minimum-idle: 2
       connection-timeout: 30000
+
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     properties:
       hibernate:
         jdbc.time_zone: UTC
         default_batch_fetch_size: 50
+
   flyway:
     enabled: true
+
   mvc:
     problemdetails:
       enabled: true
+
   jackson:
     default-property-inclusion: non_null
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/employee-directory}
+
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
@@ -31,6 +43,7 @@ server:
     enabled: true
   error:
     include-message: never
+
 management:
   endpoints:
     web:
@@ -44,19 +57,23 @@ management:
   info:
     env:
       enabled: true
+
 info:
   app:
     name: Employee Directory Enterprise
     version: 1.0.0
+
 app:
   seed:
     enabled: ${SEED_ENABLED:true}
+
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
   security:
-    admin:
-      username: ${ADMIN_USERNAME:admin}
-      password: ${ADMIN_PASSWORD:change-me}
-    viewer:
-      username: ${VIEWER_USERNAME:viewer}
-      password: ${VIEWER_PASSWORD:change-me}
+    audience: ${KEYCLOAK_AUDIENCE:employee-api}
+  keycloak-admin:
+    base-url: ${KEYCLOAK_BASE_URL:http://localhost:8180}
+    realm: ${KEYCLOAK_REALM:employee-directory}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:employee-admin-service}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
