@@ -9,7 +9,7 @@ import { CounterSection } from './counter-section/counter-section';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,LogDemo, AnotherDemo,CounterSection],
+  imports: [RouterOutlet,CounterSection],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
