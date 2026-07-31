@@ -1,0 +1,26 @@
+spring:
+ datasource:
+  url: jdbc:h2:mem:employees;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+  username: sa
+  password:
+ jpa:
+  hibernate:
+   ddl-auto: create-drop
+ flyway:
+  enabled: false
+app:
+ seed:
+  enabled: false
+ keycloak-admin:
+  base-url: http://localhost:8180
+  realm: employee-directory
+  client-id: employee-admin-service
+  client-secret: test-secret
+  max-import-rows: 1000
+ security:
+  admin:
+   username: admin
+   password: test-password
+  viewer:
+   username: viewer
+   password: test-password

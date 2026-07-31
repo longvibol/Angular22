@@ -1,0 +1,10 @@
+1- open note pad 
+
+>> notepad .env
+
+2- set env key 
+
+>> set KEYCLOAK_ADMIN_CLIENT_SECRET="set here"
+
+>> echo %KEYCLOAK_ADMIN_CLIENT_SECRET%
+

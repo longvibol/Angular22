@@ -1,0 +1,39 @@
+{
+  "clientId": "employee-api",
+  "name": "Employee API",
+  "description": "Spring Boot Employee Directory API",
+  "surrogateAuthRequired": false,
+  "enabled": true,
+  "alwaysDisplayInConsole": false,
+  "clientAuthenticatorType": "client-secret",
+  "secret": "yo9oVCOTWBlPX5TaBOXQPO8OlQC25GrAP4Phn25AEcVLJ7yagdVyTsGIKTcXfKFBMzHHNT1AW0CDvoHTGrYsOh",
+  "redirectUris": [],
+  "webOrigins": [],
+  "notBefore": 0,
+  "bearerOnly": true,
+  "consentRequired": false,
+  "standardFlowEnabled": false,
+  "implicitFlowEnabled": false,
+  "directAccessGrantsEnabled": false,
+  "serviceAccountsEnabled": false,
+  "publicClient": false,
+  "frontchannelLogout": false,
+  "protocol": "openid-connect",
+  "attributes": {
+    "realm_client": "false",
+    "client.secret.creation.time": "1785480801",
+    "post.logout.redirect.uris": "+"
+  },
+  "authenticationFlowBindingOverrides": {},
+  "fullScopeAllowed": false,
+  "nodeReRegistrationTimeout": -1,
+  "defaultClientScopes": [],
+  "optionalClientScopes": [
+    "offline_access"
+  ],
+  "access": {
+    "view": true,
+    "configure": true,
+    "manage": true
+  }
+}

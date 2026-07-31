@@ -1,0 +1,87 @@
+<main class="login-page">
+  <section class="brand-panel">
+    <div class="brand-content">
+      <div class="logo" aria-hidden="true">ED</div>
+
+      <h1>
+        Employee<br />
+        Directory
+      </h1>
+
+      <p>Securely manage employee information from one central platform.</p>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="login-card">
+      <p class="eyebrow">WELCOME BACK</p>
+
+      <h2>Sign in to your account</h2>
+
+      <p class="description">Enter your organization account credentials.</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="username"> Username </label>
+
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            placeholder="Enter your username"
+          />
+
+          @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+            <small class="field-error"> Username is required. </small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password"> Password </label>
+
+          <div class="password-wrapper">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+            />
+
+            <button
+              class="password-toggle"
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+
+          @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+            <small class="field-error"> Password is required. </small>
+          }
+        </div>
+
+        @if (errorMessage) {
+          <div class="login-error" role="alert">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="loading">
+          @if (loading) {
+            <span class="spinner"></span>
+            Signing in...
+          } @else {
+            Sign in
+            <span aria-hidden="true">→</span>
+          }
+        </button>
+      </form>
+
+      <p class="security-note">Your credentials are sent securely to the authentication server.</p>
+    </div>
+  </section>
+</main>
